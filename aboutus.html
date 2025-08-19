@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Baringo Golden Hive</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #d97706;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #d97706;
+        }
+        
+        .nav-links .active {
+            color: #d97706;
+            border-bottom: 2px solid #d97706;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);
+            color: white;
+            padding: 150px 0 100px;
+            margin-top: 70px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #d97706;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .story-image {
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        
+        .story-content h3 {
+            font-size: 1.75rem;
+            color: #d97706;
+            margin-bottom: 20px;
+        }
+        
+        .story-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .feature-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            background-color: #fef3c7;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-icon i {
+            color: #d97706;
+            font-size: 30px;
+        }
+        
+        .feature-box h3 {
+            font-size: 1.25rem;
+            color: #d97706;
+            margin-bottom: 15px;
+        }
+        
+        .team-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid #fef3c7;
+        }
+        
+        .team-card h3 {
+            font-size: 1.25rem;
+            color: #d97706;
+            margin-bottom: 5px;
+        }
+        
+        .team-position {
+            color: #777;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* Call to Action */
+        .cta {
+            background-color: #d97706;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+        
+        .btn-primary {
+            background-color: white;
+            color: #d97706;
+        }
+        
+        .btn-primary:hover {
+            background-color: #f3f3f3;
+        }
+        
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: #d97706;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1f2937;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            color: #f59e0b;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: #d1d5db;
+            font-size: 1.25rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: white;
+        }
+        
+        .newsletter input {
+            padding: 10px 15px;
+            border-radius: 4px 0 0 4px;
+            border: none;
+            width: 70%;
+            background-color: #374151;
+            color: white;
+        }
+        
+        .newsletter button {
+            padding: 10px 15px;
+            border-radius: 0 4px 4px 0;
+            border: none;
+            background-color: #f59e0b;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e4b8ae3f-2f25-421d-b19f-a1fe3dcbfaa1.png" alt="Baringo Golden Hive Logo">
+                <span class="logo-text">Baringo Golden Hive</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>Preserving tradition while innovating for the future of Kenyan beekeeping</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="grid-container">
+                <div>
+                    <img src="beefarm.jpeg" alt="Baringo beekeepers harvesting honey" class="story-image">
+                </div>
+                <div class="story-content">
+                    <h3>From Baringo to Your Table</h3>
+                    <p>Founded in 2010 by a collective of local beekeepers, Baringo Golden Hive began as a small initiative to preserve traditional beekeeping methods while creating sustainable livelihoods for Baringo County communities.</p>
+                    <p>Today, we work with over 200 small-scale beekeepers across the region, combining generations of indigenous knowledge with modern sustainable practices to produce some of Kenya's finest raw honey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="content-section" style="background-color: #fff8e1;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+            
+            <div class="grid-container">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>We practice bee-friendly harvesting that maintains healthy colonies and protects Baringo's delicate ecosystems.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community</h3>
+                    <p>Our beekeepers receive fair compensation and training to improve their livelihoods and techniques.</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Quality</h3>
+                    <p>Every batch is carefully tested to ensure pure, unprocessed honey with all its natural benefits intact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beekeeping Process Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Traditional Meets Sustainable</h2>
+                <p>Our unique approach to beekeeping honors tradition while protecting bees</p>
+            </div>
+            
+            <div class="grid-container">
+                <div>
+                    <h3>Respect for Traditional Methods</h3>
+                    <p>Our beekeepers use time-honored techniques passed down through generations, including:</p>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;"><span style="color: #d97706;">✓</span> Harvesting from natural log hives in acacia trees</li>
+                        <li style="margin-bottom: 10px;"><span style="color: #d97706;">✓</span> Smoke-free harvesting techniques that minimize bee stress</li>
+                        <li><span style="color: #d97706;">✓</span> Seasonal harvesting that follows natural nectar flows</li>
+                    </ul>
+                </div>
+
+                    <h3>Modern Sustainable Practices</h3>
+                    <p>We've enhanced traditional methods with sustainable innovations:</p>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;"><span style="color: #d97706;">✓</span> Protective gear that ensures beekeeper safety</li>
+                        <li style="margin-bottom: 10px;"><span style="color: #d97706;">✓</span> Hygienic processing facilities that meet food safety standards</li>
+                        <li><span style="color: #d97706;">✓</span> Solar-powered honey extraction to reduce environmental impact</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="content-section" style="background-color: #fff8e1;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Team</h2>
+                <p>The people behind Baringo Golden Hive</p>
+            </div>
+            
+            <div class="grid-container">
+                <div class="team-card">
+                   
+                    <h3>Stephen Kimuge</h3>
+                    <p class="team-position">Founder & CEO</p>
+                    <p>Third-generation beekeeper who started the collective in 2010</p>
+                </div>
+                
+                <div class="team-card">
+                    
+                    <h3>Charity Muli</h3>
+                    <p class="team-position">Head of Sustainability</p>
+                    <p>Environmental scientist focused on bee conservation</p>
+                </div>
+                
+                <div class="team-card">
+                    
+                    <h3>Cosmas Mwanzia</h3>
+                    <p class="team-position">Beekeeper Relations</p>
+                    <p>Works directly with our network of partner beekeepers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Experience Baringo's Liquid Gold</h2>
+            <p>Join our mission to support sustainable beekeeping while enjoying nature's perfect sweetener</p>
+            <div>
+                <a href="products.html" class="btn btn-primary">Shop Our Honey</a>
+                <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Baringo Golden Hive</h3>
+                    <p>Pure, natural honey from sustainable beekeeping practices since 2010.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Payment Options</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <div class="newsletter">
+                        <p>Subscribe to our newsletter</p>
+                        <div style="display: flex; margin-top: 10px;">
+                            <input type="email" placeholder="Your email">
+                            <button>→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 Baringo Golden Hive. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuButton = document.querySelector('.fa-bars');
+            
+            if (menuButton) {
+                menuButton.addEventListener('click', function() {
+                    navLinks.classList.toggle('show');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
